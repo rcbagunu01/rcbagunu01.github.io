@@ -104,7 +104,8 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--pu);background:var(--l
 #play h2{color:var(--deep)}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.gm{background:var(--card);border:1px solid var(--lavLine);display:flex;flex-direction:column}
+.gm{background:var(--card);border:1px solid var(--lavLine);display:flex;flex-direction:column;color:inherit;text-decoration:none}
+a.gm:hover{border-color:var(--pu)}a.gm:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
 .gm svg{width:100%;height:130px;display:block}
 .gm div{padding:18px 20px 22px}
 .gm h3{font-weight:500;font-size:19px;margin-bottom:6px}
@@ -185,13 +186,13 @@ const themes=[
 ];
 const papers=[
  ['t-qec','Error correction','Reinforcement learning control of information erasure in quantum error correction','Learning agents decide how syndrome information is erased in a small repetition code, treating error correction like refrigeration.','2026 · <a href="https://arxiv.org/abs/2611.38575" rel="noopener">arXiv:2611.38575</a> · under review · <a href="#play">has a game</a>','R. J. C. Bagunu'],
- ['t-qkd','Cryptography','Adversarial reinforcement learning for adaptive eavesdropping in BB84 quantum key distribution','Reinforcement learning eavesdroppers learn when to intercept qubits while staying under the detection threshold.','2026 · <a href="https://doi.org/10.1007/s11128-026-05390-z" rel="noopener">Quantum Information Processing 25, 369</a> · published · <a href="#play">has a game</a>','R. J. C. Bagunu'],
+ ['t-qkd','Cryptography','Adversarial reinforcement learning for adaptive eavesdropping in BB84 quantum key distribution','Reinforcement learning eavesdroppers learn when to intercept qubits while staying under the detection threshold.','2026 · <a href="https://doi.org/10.1007/s11128-026-05390-z" rel="noopener">Quantum Information Processing 25, 369</a> · published · <a href="eavesdropper.html">play the game</a>','R. J. C. Bagunu'],
  ['t-qkd','Cryptography','No convergence in learned eavesdropping-detection dynamics for BB84 quantum key distribution','An alternating best-response game between a learning attacker and a learning defender shows no stable equilibrium.','2026 · <a href="https://arxiv.org/abs/2611.16372" rel="noopener">arXiv:2611.16372</a> · under review','R. J. C. Bagunu'],
  ['t-med','Foundations of quantum mechanics','Quantization of the Hamilton equations of motion','Weyl, simplest symmetric and Born-Jordan quantization all give Hamiltonians that obey the quantum Hamilton equations, so no single rule is preferred.','2025 · <a href="https://doi.org/10.1088/1402-4896/adc047" rel="noopener">Physica Scripta 100, 055208</a> · published','R. J. C. Bagunu and E. A. Galapon']
 ];
 const games=[
  ['Beat the eavesdropper','Steal key bits from BB84 without tripping the alarm, then watch a trained agent try.','#FCE6EE',
-  `<svg viewBox="0 0 300 130" aria-hidden="true">${[...Array(8)].map((_,i)=>`<rect x="${34+i*30}" y="48" width="22" height="34" fill="${[0,3,6].includes(i)?'#D9487F':'#6E3FD1'}" class="${[0,3,6].includes(i)?'blink d'+(i/3+1):''}"/>`).join('')}</svg>`,'Coming first'],
+  `<svg viewBox="0 0 300 130" aria-hidden="true">${[...Array(8)].map((_,i)=>`<rect x="${34+i*30}" y="48" width="22" height="34" fill="${[0,3,6].includes(i)?'#D9487F':'#6E3FD1'}" class="${[0,3,6].includes(i)?'blink d'+(i/3+1):''}"/>`).join('')}</svg>`,'Play now →','eavesdropper.html'],
  ['Keep the qubit cold','Erase errors to protect a bit, but every erase costs energy. Can you beat the trained agent?','#E6EEFB',
   `<svg viewBox="0 0 300 130" aria-hidden="true">${[0,1,2].map(i=>`<circle cx="${95+i*55}" cy="58" r="18" fill="#fff" stroke="#6E3FD1" stroke-width="2.5"/>`).join('')}<path d="M155 30 l6 -10 l2 8 l6 -6" stroke="#D9487F" stroke-width="2.5" fill="none" stroke-linecap="round" class="blink"/><rect x="70" y="98" width="160" height="10" fill="#fff" stroke="#B9A9E3"/><rect x="70" y="98" width="62" height="10" fill="#14918B" class="blink d2"/></svg>`,'Coming soon'],
  ['Steer the qubit','Fire control pulses and race a trained agent to the target on the Bloch sphere.','#DFF3F1',
@@ -208,7 +209,7 @@ const skills=['Python','Reinforcement learning','SARSA, Q-learning, DQN, PPO','Q
 const $=id=>document.getElementById(id);
 $('themes').innerHTML=themes.map(t=>`<div class="th"><span class="tag ${t[0]}">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join('');
 $('plist').innerHTML=papers.map(p=>`<article class="pp"><span class="tg ${p[0]}">${p[1]}</span><h3>${p[2]}</h3><span class="au">${p[5]}</span><p>${p[3]}</p><span class="meta">${p[4]}</span></article>`).join('');
-$('games').innerHTML=games.map(g=>`<div class="gm"><svg style="background:${g[2]}" viewBox="0 0 300 130" aria-hidden="true">${g[3].replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><div><h3>${g[0]}</h3><p>${g[1]}</p><small>${g[4]}</small></div></div>`).join('');
+$('games').innerHTML=games.map(g=>{const t=g[5]?'a':'div';return `<${t} class="gm"${g[5]?` href="${g[5]}"`:''}><svg style="background:${g[2]}" viewBox="0 0 300 130" aria-hidden="true">${g[3].replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><div><h3>${g[0]}</h3><p>${g[1]}</p><small>${g[4]}</small></div></${t}>`}).join('');
 $('courses').innerHTML=courses.map(c=>`<div class="cs"><b>${c}</b></div>`).join('');
 const items=a=>a.map(x=>`<div class="it"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 $('pos').innerHTML=items(positions);$('edu').innerHTML=items(education);

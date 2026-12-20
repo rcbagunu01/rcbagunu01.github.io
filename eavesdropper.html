@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the eavesdropper</title>
+<meta name="claude:search" content="A one-minute browser game about quantum key distribution. The player is Eve, holding a button to secretly measure qubits flying from Alice to Bob in the BB84 protocol, stealing key bits while keeping the error rate under the alarm threshold, then compares with a selective attacker. Light off-white page with soft purple accents, short pop-up physics notes, and the research paper summarized below the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F5F3;--card:#FFFFFF;--ink:#161616;--mute:#4A4A52;--soft:#6E6E78;--line:#DCDCE0;--pu:#6E3FD1;--lav:#EFE9FC;--lavLine:#E2D7FA;--deep:#3D2083;--teal:#14918B;--pink:#D9487F}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--pu)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+nav b{font-weight:600;margin-left:auto;font-size:16px}
+header.top{padding:36px 0 20px}
+header.top h1{font-weight:300;font-size:clamp(32px,5vw,46px);letter-spacing:-.5px}
+header.top p{color:var(--mute);margin:10px 0 0;max-width:60ch}
+</style>
+<nav><div class="wrap"><a href="https://rcbagunu01.github.io/">← Back to the homepage</a><b>Ramon Jose C. Bagunu</b></div></nav>
+<header class="top"><div class="wrap">
+  <h1>Beat the eavesdropper</h1>
+  <p>You are Eve. Steal key bits from a quantum channel without Alice and Bob noticing. One round takes about 40 seconds.</p>
+</div></header>
+
+<style>
+.game{background:var(--card);border:1px solid var(--line)}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.hud div{padding:12px 16px;border-right:1px solid var(--line)}
+.hud div:last-child{border-right:0}
+.hud small{display:block;font-size:13px;color:var(--soft)}
+.hud b{font-weight:500;font-size:24px}
+.qb{position:relative;height:8px;background:#ECEBF2;margin-top:8px}
+.qb i{position:absolute;inset:0 auto 0 0;width:0;background:var(--teal);transition:width .3s}
+.qb s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--pink);left:44%}
+.stagewrap{position:relative;background:var(--lav)}
+#stage{display:block;width:100%;height:260px;touch-action:none}
+.toast{position:absolute;left:12px;right:12px;top:10px;margin:auto;max-width:520px;background:var(--card);border:1px solid var(--lavLine);padding:9px 14px;font-size:15px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;background:rgba(239,233,252,.94)}
+.over[hidden]{display:none}
+.over h2{font-weight:400;font-size:26px}
+.over p{margin:0;color:var(--mute);max-width:46ch;font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:inherit;font-weight:500;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:var(--pu);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.s{background:#E4E4EA;color:var(--ink)}
+.btn:focus-visible,#hold:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+.keyrow{padding:10px 16px;border-top:1px solid var(--line)}
+.keyrow small{font-size:13px;color:var(--soft)}
+#key{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:16px}
+#key span{width:12px;height:12px;background:#E4E4EA}
+#key span.k{background:var(--pu)}
+#key span.c{background:transparent;outline:1.5px dashed #A9A6B8;outline-offset:-2px}
+#key span.e{background:var(--pink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px;background:#E4E4EA}
+#hold{display:block;width:100%;min-height:64px;font:inherit;font-size:18px;font-weight:500;border:0;border-top:1px solid var(--line);background:var(--deep);color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#hold.on{background:var(--pink)}
+#hold:disabled{background:#B9B7C6;cursor:default}
+</style>
+<main class="wrap">
+<section class="game" aria-label="Beat the eavesdropper game">
+  <div class="hud">
+    <div><small>Key bits you stole</small><b id="hStolen">0</b></div>
+    <div><small>Error rate Alice and Bob see</small><b id="hQber">0%</b><div class="qb" aria-hidden="true"><i id="qbFill"></i><s title="Alarm at 11%"></s></div></div>
+    <div><small>Qubits left</small><b id="hLeft">120</b></div>
+  </div>
+  <div class="stagewrap">
+    <canvas id="stage" aria-label="Qubits travel from Alice on the left, past Eve in the middle, to Bob on the right"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="over" id="over">
+      <h2 id="oTitle">Hold to eavesdrop</h2>
+      <p id="oText">Hold the button to secretly measure qubits. Too many errors, and Alice and Bob catch you.</p>
+      <div class="row" id="oBtns"><button class="btn" id="startBtn" type="button">Start</button></div>
+    </div>
+  </div>
+  <div class="keyrow">
+    <small>Alice and Bob's key, built as you play</small>
+    <div id="key" aria-hidden="true"></div>
+    <div class="legend"><span><i></i>Key bit</span><span><i style="background:var(--pu)"></i>You know it</span><span><i style="background:transparent;outline:1.5px dashed #A9A6B8;outline-offset:-2px"></i>Checked in public</span><span><i style="background:var(--pink)"></i>Error found</span></div>
+  </div>
+  <button id="hold" type="button" disabled>Hold to intercept</button>
+</section>
+</main>
+
+<style>
+.info{padding:48px 0 64px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);padding:24px}
+.box h2{font-weight:400;font-size:24px;margin-bottom:10px}
+.box p{margin:0 0 12px;color:var(--mute);font-size:16px}
+.box p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12.5px;font-weight:500;padding:3px 10px;margin-bottom:12px;background:#FCE6EE;color:#A0164C}
+.paper h3{font-weight:500;font-size:19px;line-height:1.35;margin-bottom:4px}
+.paper .au{font-size:14.5px;margin-bottom:12px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 12px 34px;color:var(--mute);font-size:16px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;background:var(--lav);color:var(--pu);font-size:13px;font-weight:600;display:grid;place-items:center}
+</style>
+<section class="info"><div class="wrap cols">
+  <div class="box paper">
+    <span class="tag">The paper behind the game</span>
+    <h3>Adversarial reinforcement learning for adaptive eavesdropping in BB84 quantum key distribution</h3>
+    <div class="au">R. J. C. Bagunu · Quantum Information Processing 25, 369 (2026)</div>
+    <p>In the game you decide when to attack. In the paper, reinforcement learning agents (Q-learning, SARSA and Double Q-learning) learn that decision themselves, and their adaptive attacks are detected far less often than naive ones.</p>
+    <p>The agents also pick up timing patterns tied to when Alice and Bob run their checks. One proposed defence is to make the check times random.</p>
+    <div class="row" style="justify-content:flex-start"><a class="btn" href="https://doi.org/10.1007/s11128-026-05390-z" rel="noopener">Read the paper</a><a class="btn s" href="https://arxiv.org/abs/2606.22962" rel="noopener">Free preprint</a></div>
+  </div>
+  <div class="box">
+    <h2>What is happening</h2>
+    <ol class="steps">
+      <li>Alice sends qubits, each prepared in one of two bases chosen at random.</li>
+      <li>Eve measures some of them in a basis she must guess, then sends them on.</li>
+      <li>Bob measures in his own random basis. They keep only bits where Bob's basis matched Alice's.</li>
+      <li>A wrong guess by Eve disturbs the qubit, giving a 25% error chance on that key bit.</li>
+      <li>Alice and Bob compare some bits in public. If the error rate passes 11%, they abort.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=120,CHECK=24,SPAWN=330,TRAVEL=1700,THRESH=0.11,NOISE=0.01,MINCHECK=8,SAMPLE=0.5;
+const cv=$('stage'),ctx=cv.getContext('2d');
+let W=0,H=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+let S=null,holding=false,raf=0,last=0;
+let best=0;try{best=+localStorage.getItem('eveBest')||0}catch(e){}
+const rb=()=>Math.random()<.5?1:0;
+
+/* ---------- tips: short notes shown once, at the moment they matter ---------- */
+const tips={
+ start:'Hold the button to measure qubits passing Eve.',
+ first:'You must guess the basis. A wrong guess disturbs the qubit.',
+ sift:'Bob kept bits where his basis matched Alice\u2019s. The rest are discarded.',
+ stole:'Your basis matched Alice\u2019s, so you know this key bit for sure.',
+ check:'Alice and Bob compare some bits in public to estimate errors.',
+ err:'A checked bit disagrees. That error is your fingerprint.',
+ near:'Error rate is close to 11%. Above it, they abort.',
+ quiet:'Not intercepting? Then you learn nothing, and they never notice.'
+};
+let seen={},tq=[],tbusy=false;
+function tip(k){if(!S||S.auto||seen[k])return;seen[k]=1;tq.push(tips[k]);if(!tbusy)nextTip()}
+function nextTip(){const t=$('toast');if(!tq.length){tbusy=false;t.classList.remove('on');return}tbusy=true;t.textContent=tq.shift();t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextTip,300)},3200)}
+
+/* ---------- one round ---------- */
+function newRound(auto){
+  S={auto,t:0,sent:0,ph:[],done:0,pend:[],checked:0,checkedErr:0,key:[],stolen:0,inter:0,caught:false,over:false,speed:auto?5:1};
+  $('key').innerHTML='';hud();
+}
+function spawn(){
+  S.ph.push({born:S.t,a:rb(),ab:rb(),dec:false,inter:false,sb:0,sbit:0,known:false});
+  S.sent++;
+}
+function decide(p){
+  p.dec=true;
+  const go=S.auto?agentWants():holding;
+  if(go){
+    p.inter=true;S.inter++;
+    const eb=rb();p.known=eb===p.ab;p.sb=eb;p.sbit=p.known?p.a:rb();
+    if(S.inter===1)tip('first');
+  }else{p.sb=p.ab;p.sbit=p.a}
+}
+function arrive(p){
+  const bb=rb();
+  let bit=bb===p.sb?p.sbit:rb();
+  if(Math.random()<NOISE)bit^=1;
+  if(bb===p.ab){
+    const err=bit!==p.a;
+    if(Math.random()<SAMPLE){S.pend.push(err);addKey('c',err)}
+    else{const k=p.inter&&p.known;if(k){S.stolen++;tip('stole')}addKey(k?'k':'',false)}
+    if(S.key.length===3)tip('sift');
+  }
+  S.done++;
+  if(S.done%CHECK===0)checkpoint();
+  if(S.done===N&&!S.over)finish(false);
+}
+function addKey(cls,err){
+  const el=document.createElement('span');if(cls)el.className=cls;el.dataset.err=err?1:0;
+  $('key').appendChild(el);S.key.push(el);
+}
+function checkpoint(){
+  for(const e of S.pend){S.checked++;if(e)S.checkedErr++}
+  S.pend=[];
+  for(const el of S.key)if(el.classList.contains('c')&&el.dataset.err==='1')el.className='e';
+  tip('check');
+  const q=S.checked?S.checkedErr/S.checked:0;
+  if(S.checkedErr)tip('err');
+  if(q>.07&&q<=THRESH)tip('near');
+  if(S.done>=48&&S.inter===0)tip('quiet');
+  hud(true);
+  if(S.checked>=MINCHECK&&q>THRESH)finish(true);
+}
+function hud(){
+  const q=S&&S.checked?S.checkedErr/S.checked:0;
+  $('hStolen').textContent=S?S.stolen:0;
+  $('hQber').textContent=Math.round(q*100)+'%';
+  $('qbFill').style.width=Math.min(100,q/.25*100)+'%';
+  $('qbFill').style.background=q>THRESH?'var(--pink)':'var(--teal)';
+  $('hLeft').textContent=S?N-S.done:N;
+}
+
+/* a selective attacker, like the learned agents: quiet early, careful later */
+function agentWants(){
+  const q=S.checked?S.checkedErr/S.checked:0;
+  if(S.checked<10)return Math.random()<.18;
+  return q<.07&&Math.random()<.5;
+}
+
+/* ---------- loop and drawing ---------- */
+function loop(now){
+  const dt=Math.min(50,now-last)*S.speed;last=now;
+  if(!S.over){
+    S.t+=dt;
+    while(S.sent<N&&S.t>=S.sent*SPAWN)spawn();
+    for(const p of S.ph){const f=(S.t-p.born)/TRAVEL;if(!p.dec&&f>=.5)decide(p);if(f>=1&&!p.gone){p.gone=true;arrive(p)}}
+    S.ph=S.ph.filter(p=>!p.gone);
+    hud();
+  }
+  draw();
+  if(!S.over)raf=requestAnimationFrame(loop);
+}
+function draw(){
+  if(!W)return;
+  ctx.clearRect(0,0,W,H);
+  const y=H*.62,x0=W*.1,x1=W*.9,xm=W*.5;
+  ctx.strokeStyle='#C9BDEB';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+  const station=(x,label,col)=>{ctx.fillStyle='#fff';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.rect(x-26,y-26,52,52);ctx.fill();ctx.stroke();ctx.fillStyle='#161616';ctx.font='500 14px "IBM Plex Sans",sans-serif';ctx.textAlign='center';ctx.fillText(label,x,y+46)};
+  const on=S&&!S.over&&(S.auto?false:holding);
+  ctx.fillStyle=on?'#D9487F':'#fff';ctx.strokeStyle='#D9487F';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(xm,y-40,20,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=on?'#fff':'#D9487F';ctx.fillText('E',xm,y-35);
+  ctx.fillStyle='#161616';ctx.font='500 14px "IBM Plex Sans",sans-serif';ctx.textAlign='left';ctx.fillText(S&&S.auto?'Agent':'Eve',xm+28,y-35);ctx.textAlign='center';
+  if(on){ctx.strokeStyle='rgba(217,72,127,.5)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(xm,y-20);ctx.lineTo(xm,y);ctx.stroke();ctx.setLineDash([])}
+  if(S)for(const p of S.ph){
+    const f=Math.min(1,(S.t-p.born)/TRAVEL),x=x0+(x1-x0)*f;
+    ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle=p.inter?'#D9487F':'#fff';ctx.fill();ctx.strokeStyle=p.inter?'#D9487F':'#6E3FD1';ctx.lineWidth=2;ctx.stroke();
+  }
+  station(x0,'Alice','#6E3FD1');station(x1,'Bob','#6E3FD1');
+  ctx.font='600 15px "IBM Plex Sans",sans-serif';ctx.fillStyle='#6E3FD1';ctx.fillText('A',x0,y+5);ctx.fillText('B',x1,y+5);
+}
+
+/* ---------- start, end, results ---------- */
+function start(auto){
+  cancelAnimationFrame(raf);tq=[];
+  newRound(auto);$('over').hidden=true;
+  $('hold').disabled=!!auto;$('hold').textContent=auto?'Watching the agent':'Hold to intercept';
+  if(!auto)setTimeout(()=>tip('start'),300);
+  last=performance.now();raf=requestAnimationFrame(loop);
+}
+let mine=null;
+function finish(caught){
+  S.over=true;S.caught=caught;holding=false;$('hold').classList.remove('on');$('hold').disabled=true;$('hold').textContent='Hold to intercept';
+  draw();
+  const q=S.checked?Math.round(S.checkedErr/S.checked*100):0;
+  const keyBits=S.key.filter(e=>!e.classList.contains('c')&&!e.classList.contains('e')).length;
+  let title,text;
+  if(!S.auto){
+    mine={stolen:caught?0:S.stolen,caught};
+    if(caught){title='Caught!';text=`The error rate hit ${q}%. Alice and Bob aborted, so the ${S.stolen} bit${S.stolen===1?'':'s'} you knew ${S.stolen===1?'is':'are'} worthless.`}
+    else if(S.stolen===0){title='Unseen, but empty-handed';text='You stayed hidden but learned nothing. Eavesdropping always risks errors.'}
+    else{title=`You stole ${S.stolen} of ${keyBits} key bits`;text=`Error rate ${q}%, under the 11% alarm. Alice and Bob think their key is safe.`;if(S.stolen>best){best=S.stolen;try{localStorage.setItem('eveBest',best)}catch(e){}}}
+    if(best)text+=` Your best: ${best}.`;
+    btns([['Play again',()=>start(false)],['Watch the agent',()=>start(true),'s']]);
+  }else{
+    const a=caught?0:S.stolen;
+    title=caught?'The agent got caught too':`The agent stole ${S.stolen} bit${S.stolen===1?'':'s'}`;
+    text=caught?`Even selective attackers get unlucky. Error rate ${q}%.`:`It stayed quiet until enough bits were checked, then attacked carefully. Error rate ${q}%.`;
+    if(mine)text+=mine.caught?' You were caught this time.':` You stole ${mine.stolen}.`;
+    text+=' The agents in the paper learn their strategy by trial and error.';
+    btns([['Play again',()=>start(false)],['Read the paper','https://doi.org/10.1007/s11128-026-05390-z','s']]);
+  }
+  $('oTitle').textContent=title;$('oText').textContent=text;$('over').hidden=false;
+}
+function btns(list){
+  $('oBtns').innerHTML='';
+  for(const [label,act,cls] of list){
+    const b=document.createElement(typeof act==='string'?'a':'button');
+    b.className='btn'+(cls?' '+cls:'');b.textContent=label;
+    if(typeof act==='string'){b.href=act;b.rel='noopener'}else{b.type='button';b.addEventListener('click',act)}
+    $('oBtns').appendChild(b);
+  }
+}
+
+/* ---------- controls ---------- */
+const hb=$('hold');
+const down=e=>{if(hb.disabled)return;e.preventDefault();holding=true;hb.classList.add('on');hb.textContent='Intercepting…';try{hb.setPointerCapture(e.pointerId)}catch(_){}};
+const up=()=>{holding=false;hb.classList.remove('on');if(!hb.disabled)hb.textContent='Hold to intercept'};
+hb.addEventListener('pointerdown',down);hb.addEventListener('pointerup',up);hb.addEventListener('pointercancel',up);hb.addEventListener('lostpointercapture',up);
+hb.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.code==='Space'&&!hb.disabled&&!e.repeat){e.preventDefault();holding=true;hb.classList.add('on')}});
+addEventListener('keyup',e=>{if(e.code==='Space')up()});
+$('startBtn').addEventListener('click',()=>start(false));
+hud();requestAnimationFrame(()=>draw());
+}
+</script>
+</body>
+</html>
