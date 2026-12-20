@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creature lab</title>
+<meta name="claude:search" content="A browser toy about emergent life in a continuous cellular automaton, the Gray-Scott reaction-diffusion model. The player drops living blobs by tapping and turns two dials, food and danger, to find settings where creatures copy themselves into colonies, grow into coral, or fade away, with two short challenges and a live description of the pattern. Light off-white page with soft purple accents and a short research note below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F5F3;--card:#FFFFFF;--ink:#161616;--mute:#4A4A52;--soft:#6E6E78;--line:#DCDCE0;--pu:#6E3FD1;--lav:#EFE9FC;--lavLine:#E2D7FA;--deep:#3D2083;--teal:#14918B;--pink:#D9487F}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--pu)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+nav b{font-weight:600;margin-left:auto;font-size:16px}
+header.top{padding:36px 0 20px}
+header.top h1{font-weight:300;font-size:clamp(32px,5vw,46px);letter-spacing:-.5px}
+header.top p{color:var(--mute);margin:10px 0 0;max-width:62ch}
+</style>
+<nav><div class="wrap"><a href="https://rcbagunu01.github.io/">← Back to the homepage</a><b>Ramon Jose C. Bagunu</b></div></nav>
+<header class="top"><div class="wrap">
+  <h1>Creature lab</h1>
+  <p>Every cell follows the same simple rule, using only its neighbours. Turn two dials and watch creatures appear, copy themselves, or fade away.</p>
+</div></header>
+
+<style>
+.game{background:var(--card);border:1px solid var(--line)}
+.mission{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mission b{font-weight:500;font-size:17px}
+.mission small{color:var(--soft);font-size:14px}
+.stagewrap{position:relative;background:var(--lav)}
+#world{display:block;width:100%;aspect-ratio:16/11;touch-action:none;cursor:crosshair;image-rendering:auto}
+.toast{position:absolute;left:12px;right:12px;top:10px;margin:auto;max-width:540px;background:var(--card);border:1px solid var(--lavLine);padding:9px 14px;font-size:15px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.status{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border:1px solid var(--lavLine);padding:5px 10px;font-size:14px}
+.status b{font-weight:500}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px;padding:16px 18px;border-top:1px solid var(--line)}
+.ctrl label{display:block;font-size:14px;color:var(--soft)}
+.ctrl label b{color:var(--ink);font-weight:500}
+input[type=range]{width:100%;height:44px;accent-color:var(--pu);margin:0}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-top:-6px}
+.bar{display:flex;flex-wrap:wrap;gap:2px;border-top:1px solid var(--line)}
+.bar button{flex:1 1 140px;min-height:54px;border:0;background:#E4E4EA;color:var(--ink);font-weight:500;cursor:pointer}
+.bar button.p{background:var(--deep);color:#fff}
+</style>
+<main class="wrap">
+<section class="game" aria-label="Creature lab">
+  <div class="mission"><b id="mTitle">Mission 1 · Grow a colony of 12 creatures</b><small id="mSub">The dials start where life fades. Find a setting where a creature copies itself.</small></div>
+  <div class="stagewrap">
+    <canvas id="world" aria-label="A world of cells. Purple blobs are living patterns. Tap or drag to drop new life."></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="status" aria-live="polite"><b id="sName">Starting</b> · <span id="sCount">0 creatures</span></div>
+  </div>
+  <div class="ctrl">
+    <div><label for="food">Food <b id="fVal"></b></label><input type="range" id="food" min="0.010" max="0.080" step="0.001" value="0.030"><div class="ends"><span>scarce</span><span>plenty</span></div></div>
+    <div><label for="danger">Danger <b id="kVal"></b></label><input type="range" id="danger" min="0.050" max="0.070" step="0.0005" value="0.068"><div class="ends"><span>safe</span><span>deadly</span></div></div>
+  </div>
+  <div class="bar"><button class="p" id="drop" type="button">Drop a creature</button><button id="wipe" type="button">Wipe the world</button><button id="skip" type="button">Skip mission</button></div>
+</section>
+</main>
+
+<style>
+.info{padding:48px 0 64px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);padding:24px}
+.box h2{font-weight:400;font-size:24px;margin-bottom:10px}
+.box p{margin:0 0 12px;color:var(--mute);font-size:16px}
+.box p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12.5px;font-weight:500;padding:3px 10px;margin-bottom:12px;background:#FFF1DC;color:#8A4B00}
+</style>
+<section class="info"><div class="wrap cols">
+  <div class="box">
+    <span class="tag">The research behind the game</span>
+    <h2>Physics of emergent life</h2>
+    <p>Part of my research asks how life-like order can emerge from simple physical rules, using continuous cellular automata together with ideas from statistical physics and information theory.</p>
+    <p>This lab runs the Gray-Scott model, a classic reaction-diffusion system and a close cousin of the automata I study. Nothing in its rule mentions creatures or copying. Those behaviours emerge on their own.</p>
+    <div class="row"><a class="btn" href="https://rcbagunu01.github.io/#research">See my research</a></div>
+  </div>
+  <div class="box">
+    <h2>What is happening</h2>
+    <p>Each cell holds two chemicals, food and life. Both spread to neighbouring cells. Life feeds on food to make more of itself.</p>
+    <p>The food dial sets how fast fresh food flows in. The danger dial sets how fast life is removed. Small changes to these two numbers give completely different "species" of pattern.</p>
+    <p>The constant flow of food keeps the world far from equilibrium. Without it, every pattern fades, much as living things need a steady supply of energy.</p>
+  </div>
+</div></section>
+<style>
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-weight:500;min-height:46px;padding:0 20px;border:0;cursor:pointer;background:var(--pu);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=160,H=110,N=W*H;
+let U=new Float32Array(N),V=new Float32Array(N),U2=new Float32Array(N),V2=new Float32Array(N);
+const cv=$('world'),ctx=cv.getContext('2d');
+const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d');const img=octx.createImageData(W,H);
+let F=+$('food').value,K=+$('danger').value;
+
+/* ---------- Gray-Scott: one rule, applied to every cell from its 8 neighbours ---------- */
+function reset(){U.fill(1);V.fill(0)}
+function seed(cx,cy,r=4){
+  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
+    if(x*x+y*y>r*r)continue;
+    const i=((cy+y+H)%H)*W+((cx+x+W)%W);U[i]=0.5;V[i]=0.25+0.05*Math.random();
+  }
+}
+function step(){
+  for(let y=0;y<H;y++){
+    const yu=((y+H-1)%H)*W,yc=y*W,yd=((y+1)%H)*W;
+    for(let x=0;x<W;x++){
+      const xl=(x+W-1)%W,xr=(x+1)%W,i=yc+x;
+      const u=U[i],v=V[i];
+      const lu=0.2*(U[yu+x]+U[yd+x]+U[yc+xl]+U[yc+xr])+0.05*(U[yu+xl]+U[yu+xr]+U[yd+xl]+U[yd+xr])-u;
+      const lv=0.2*(V[yu+x]+V[yd+x]+V[yc+xl]+V[yc+xr])+0.05*(V[yu+xl]+V[yu+xr]+V[yd+xl]+V[yd+xr])-v;
+      const uvv=u*v*v;
+      U2[i]=u+lu-uvv+F*(1-u);
+      V2[i]=v+0.5*lv+uvv-(F+K)*v;
+    }
+  }
+  [U,U2]=[U2,U];[V,V2]=[V2,V];
+}
+
+/* ---------- reading the world: count blobs where life is above a threshold ---------- */
+const lab=new Int32Array(N),stack=new Int32Array(N);
+function analyse(){
+  lab.fill(0);let n=0,cells=0,big=0;
+  for(let i=0;i<N;i++){
+    if(V[i]<=0.2||lab[i])continue;
+    n++;let sp=0,sz=0;stack[sp++]=i;lab[i]=n;
+    while(sp){const j=stack[--sp];sz++;const x=j%W,y=(j-x)/W;
+      const nb=[((y+H-1)%H)*W+x,((y+1)%H)*W+x,y*W+(x+W-1)%W,y*W+(x+1)%W];
+      for(const k of nb)if(!lab[k]&&V[k]>0.2){lab[k]=n;stack[sp++]=k}}
+    cells+=sz;if(sz>big)big=sz;
+  }
+  return {n,cover:cells/N,big,avg:n?cells/n:0};
+}
+function describe(a){
+  if(a.cover<0.0005)return 'Empty';
+  if(a.cover>0.85)return 'Filled the world';
+  if(a.cover>0.12&&a.big>0.6*a.cover*N)return 'Coral';
+  if(a.n>=2&&a.avg<200)return 'Spots';
+  if(a.cover>0.12)return 'Stripes and worms';
+  return 'A few blobs';
+}
+
+/* ---------- drawing ---------- */
+const c0=[239,233,252],c1=[110,63,209],c2=[61,32,131];
+function render(){
+  const d=img.data;
+  for(let i=0;i<N;i++){
+    const t=Math.min(1,V[i]/0.35);let r,g,b;
+    if(t<0.5){const f=t*2;r=c0[0]+(c1[0]-c0[0])*f;g=c0[1]+(c1[1]-c0[1])*f;b=c0[2]+(c1[2]-c0[2])*f}
+    else{const f=(t-.5)*2;r=c1[0]+(c2[0]-c1[0])*f;g=c1[1]+(c2[1]-c1[1])*f;b=c1[2]+(c2[2]-c1[2])*f}
+    d[i*4]=r;d[i*4+1]=g;d[i*4+2]=b;d[i*4+3]=255;
+  }
+  octx.putImageData(img,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
+}
+const size=()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);render()};
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+/* ---------- tips ---------- */
+const tips={
+ start:'Tap the world to drop life. Then turn the dials.',
+ fade:'Life is fading. Try less danger or more food.',
+ split:'A creature just split in two. Nothing in the rule says \u201ccopy\u201d.',
+ coral:'Now it branches and fills space, like coral.',
+ fill:'Too easy a life: it fills everything. Add some danger.',
+ dial:'Tiny dial changes give a totally different species.',
+ energy:'With little food flowing in, patterns starve. Life needs a supply of energy.'
+};
+let seen={},tq=[],tbusy=false;
+function tip(k){if(seen[k])return;seen[k]=1;tq.push(tips[k]);if(!tbusy)nextTip()}
+function nextTip(){const t=$('toast');if(!tq.length){tbusy=false;t.classList.remove('on');return}tbusy=true;t.textContent=tq.shift();t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextTip,300)},3400)}
+
+/* ---------- missions ---------- */
+const missions=[
+ {title:'Mission 1 · Grow a colony of 12 creatures',sub:'The dials start where life fades. Find a setting where a creature copies itself.',done:a=>a.n>=12&&a.avg<200,win:'Colony grown. Each creature copied itself, with no instructions to do so.'},
+ {title:'Mission 2 · Grow coral over a fifth of the world',sub:'Find a setting where life joins up and branches instead of splitting.',done:a=>a.cover>=0.2&&a.cover<0.85&&a.big>0.6*a.cover*N,win:'Coral grown. Same rule, new species, just by turning the dials.'},
+ {title:'Free play',sub:'Drop creatures, turn the dials, and see what species you can find.',done:()=>false}
+];
+let mi=0,lastN=0,t0=performance.now(),won=false;
+function setMission(){const M=missions[mi];$('mTitle').textContent=M.title;$('mSub').textContent=M.sub;won=false;t0=performance.now();$('skip').hidden=mi>=missions.length-1}
+
+/* ---------- loop ---------- */
+let frame=0,last=performance.now(),fadeT=0;
+function loop(now){
+  const dt=now-last;last=now;
+  const spf=dt>30?8:12;
+  for(let s=0;s<spf;s++)step();
+  render();
+  if(++frame%15===0){
+    const a=analyse(),name=describe(a);
+    $('sName').textContent=name;$('sCount').textContent=(name==='Coral'||name==='Filled the world'||name==='Stripes and worms')?`covers ${Math.round(a.cover*100)}%`:`${a.n} creature${a.n===1?'':'s'}`;
+    if(name==='Filled the world')tip('fill');
+    if(a.n>lastN&&lastN>=1&&name==='Spots')tip('split');
+    if(name==='Coral')tip('coral');
+    if(name==='Empty'){fadeT+=1;if(fadeT>2)tip('fade')}else fadeT=0;
+    lastN=a.n;
+    const M=missions[mi];
+    if(!won&&M.done(a)){
+      won=true;const secs=((performance.now()-t0)/1000).toFixed(0);
+      $('mSub').textContent=`${M.win} Took ${secs} s.`;
+      setTimeout(()=>{if(mi<missions.length-1){mi++;setMission()}},4200);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- controls ---------- */
+function showVals(){$('fVal').textContent=F.toFixed(3);$('kVal').textContent=K.toFixed(4)}
+$('food').addEventListener('input',e=>{F=+e.target.value;showVals();tip('dial');if(F<=0.015)tip('energy')});
+$('danger').addEventListener('input',e=>{K=+e.target.value;showVals();tip('dial')});
+let painting=false;
+function paint(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);if(x>=0&&x<W&&y>=0&&y<H)seed(x,y)}
+cv.addEventListener('pointerdown',e=>{painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}paint(e)});
+cv.addEventListener('pointermove',e=>{if(painting)paint(e)});
+cv.addEventListener('pointerup',()=>painting=false);cv.addEventListener('pointercancel',()=>painting=false);
+$('drop').addEventListener('click',()=>seed(20+Math.floor(Math.random()*(W-40)),15+Math.floor(Math.random()*(H-30))));
+$('wipe').addEventListener('click',()=>reset());
+$('skip').addEventListener('click',()=>{if(mi<missions.length-1){mi++;setMission()}});
+
+reset();seed(W>>1,H>>1);showVals();setMission();
+setTimeout(()=>tip('start'),400);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
