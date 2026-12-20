@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon Jose C. Bagunu</title>
+<meta name="claude:search" content="A personal academic website and online CV for a physicist working on AI for quantum control. Visitors meet him through a short intro, watch an animated qubit being steered on a Bloch sphere, browse research themes, papers with arXiv links, upcoming physics games, courses taught and a compact CV. Always light, off-white design with soft purple accents, like a modern faculty homepage or research portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F5F3;--card:#FFFFFF;--ink:#161616;--mute:#4A4A52;--soft:#6E6E78;--line:#DCDCE0;--pu:#6E3FD1;--puBg:#6E3FD1;--lav:#EFE9FC;--lavLine:#E2D7FA;--deep:#3D2083;--teal:#14918B;--pink:#D9487F}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-weight:300;font-size:clamp(30px,4vw,40px);margin-bottom:10px}
+a{color:var(--pu)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav b{font-weight:600;font-size:18px;white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{color:var(--mute);text-decoration:none;padding:10px 12px;font-size:15px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{color:var(--pu);background:var(--lav)}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;height:auto;gap:2px;padding-top:12px;padding-bottom:4px}nav .links{margin-left:-12px;width:calc(100% + 12px)}}
+</style>
+<nav><div class="wrap"><b>Ramon Jose C. Bagunu</b><div class="links scroll"><a href="#research">Research</a><a href="#play">Playground</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#cv">CV</a></div></div></nav>
+
+<style>
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.me{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.photo{width:88px;height:88px;border-radius:50%;background:var(--lav);border:1px solid var(--lavLine);display:grid;place-items:center;font-weight:600;font-size:26px;color:var(--pu);flex:none;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.me strong{display:block;font-size:20px;font-weight:500}
+.me small{color:var(--pu);font-size:15px;font-weight:500}
+.hero h1{font-weight:300;font-size:clamp(34px,4.2vw,48px);line-height:1.12;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;font-weight:500;color:var(--pu)}
+.hero p.intro{color:var(--mute);font-size:18px;max-width:54ch;margin:20px 0}
+.now{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:10px 14px}
+.now i{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none;animation:pulse 2.4s ease-in-out infinite}
+.now b{color:var(--ink);font-weight:500}
+@keyframes pulse{50%{opacity:.35}}
+.btns{display:flex;flex-wrap:wrap;gap:2px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 48px 0 18px;font-weight:500;text-decoration:none}
+.btn.p{background:var(--puBg);color:#fff}.btn.s{background:#E4E4EA;color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+.panel{background:var(--lav);border:1px solid var(--lavLine);padding:18px 20px 14px}
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:8px}
+.stage svg{width:100%;height:auto;display:block}
+#bloch{width:100%;aspect-ratio:1/1;display:block}
+.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:10px;margin-top:8px;border-top:1px solid var(--lavLine);font-size:14px;color:var(--mute)}
+.cap button{font:inherit;font-weight:500;color:var(--pu);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>I study quantum systems, from their foundations to the machines that learn to control them.</h1>
+    <p class="intro">I'm a physicist at the University of the Philippines Manila and a PhD student in Artificial Intelligence at UP Diliman. I also turn my papers into small games, so anyone can play with the physics.</p>
+    <div class="now"><i></i><span><b>Now</b> · building the first paper game, Beat the eavesdropper</span></div>
+    <div class="btns"><a class="btn p" href="#play">Explore the playground</a><a class="btn s" href="#papers">Read the papers</a></div>
+  </div>
+  <div class="panel">
+    <div class="stage">
+      <svg viewBox="0 0 250 270" role="img" aria-label="A three-qubit circuit with Hadamard gates, a CNOT and a reinforcement learning control block">
+        <g stroke="#B9A9E3" stroke-width="1.5"><line x1="6" y1="55" x2="246" y2="55"/><line x1="6" y1="135" x2="246" y2="135"/><line x1="6" y1="215" x2="246" y2="215"/></g>
+        <g font-family="IBM Plex Sans" font-size="13" fill="#6E6E78"><text x="6" y="44">q0</text><text x="6" y="124">q1</text><text x="6" y="204">q2</text></g>
+        <rect x="40" y="37" width="36" height="36" fill="#7C4DEB"/><text x="52" y="61" fill="#fff" font-family="IBM Plex Sans" font-size="15">H</text>
+        <rect x="40" y="197" width="36" height="36" fill="#7C4DEB"/><text x="52" y="221" fill="#fff" font-family="IBM Plex Sans" font-size="15">H</text>
+        <g stroke="#6E3FD1" stroke-width="2" fill="none"><line x1="116" y1="55" x2="116" y2="135"/><circle cx="116" cy="135" r="11"/><line x1="105" y1="135" x2="127" y2="135"/><line x1="116" y1="124" x2="116" y2="146"/></g>
+        <circle cx="116" cy="55" r="5" fill="#6E3FD1"/>
+        <rect x="160" y="117" width="46" height="36" fill="#0E7F7A"/><text x="169" y="141" fill="#fff" font-family="IBM Plex Sans" font-size="14">RL</text>
+      </svg>
+      <canvas id="bloch" aria-label="Animated Bloch sphere where the qubit state is steered toward a pink target ring"></canvas>
+    </div>
+    <div class="cap"><span id="capText">Watch the qubit get steered to the pink ring</span><button id="newTarget" type="button">New target →</button></div>
+  </div>
+</div></header>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.th{padding:26px;background:var(--card)}
+.th .tag{display:inline-block;font-size:12.5px;font-weight:500;padding:3px 10px;margin-bottom:14px}
+.th h3{font-weight:500;font-size:20px;margin-bottom:8px}
+.th p{margin:0;color:var(--mute);font-size:15.5px}
+</style>
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lede">Four threads, one approach. I look for physics that stays analytically tractable, then let learning agents find the control strategies.</p>
+  <div class="themes" id="themes"></div>
+</div></section>
+
+<style>
+#play{background:var(--lav);border-block:1px solid var(--lavLine)}
+#play h2{color:var(--deep)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.gm{background:var(--card);border:1px solid var(--lavLine);display:flex;flex-direction:column;color:inherit;text-decoration:none}
+a.gm:hover{border-color:var(--pu)}a.gm:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+.gm svg{width:100%;height:130px;display:block}
+.gm div{padding:18px 20px 22px}
+.gm h3{font-weight:500;font-size:19px;margin-bottom:6px}
+.gm p{margin:0;color:var(--mute);font-size:15.5px}
+.gm small{display:block;margin-top:12px;color:var(--pu);font-weight:500;font-size:14px}
+.blink{animation:pulse 2.4s ease-in-out infinite}.d2{animation-delay:.8s}.d3{animation-delay:1.6s}
+</style>
+<section id="play"><div class="wrap">
+  <div class="head"><h2>Play with the physics</h2></div>
+  <p class="lede">Each game pairs with one of my papers. Rounds take about a minute, with short notes that explain what you just saw.</p>
+  <div class="games" id="games"></div>
+</div></section>
+
+<style>
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.pp{background:var(--card);padding:24px;display:flex;flex-direction:column;gap:10px}
+.pp h3{font-weight:500;font-size:18.5px;line-height:1.35}
+.pp p{margin:0;color:var(--mute);font-size:15.5px}
+.pp .au{font-size:14.5px;color:var(--ink);margin-top:-4px}
+.pp .meta{margin-top:auto;font-size:14px;color:var(--soft)}
+.tg{align-self:flex-start;font-size:12.5px;font-weight:500;padding:3px 10px}
+.t-qec{background:#DFF3F1;color:#0A615D}
+.t-qkd{background:#FCE6EE;color:#A0164C}
+.t-med{background:#EFE9FC;color:#5A2EB8}
+.t-life{background:#FFF1DC;color:#8A4B00}
+.note{font-size:13.5px;color:var(--soft);margin-top:16px}
+</style>
+<section id="papers"><div class="wrap">
+  <h2>Papers</h2>
+  <p class="lede">Preprints and published work. Papers with a game get a companion page with a plain-language summary.</p>
+  <div class="pl" id="plist"></div>
+
+</div></section>
+
+<style>
+#teaching{background:var(--card);border-block:1px solid var(--line)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.cs{display:flex;gap:14px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);background:var(--bg)}
+.cs b{font-weight:600;color:var(--pu);white-space:nowrap}
+.cs span{font-size:15.5px;color:var(--mute)}
+</style>
+<section id="teaching"><div class="wrap">
+  <h2>Teaching</h2>
+  <p class="lede">Department of Physical Sciences and Mathematics, College of Arts and Sciences, UP Manila. Demos from my courses will appear in the playground too.</p>
+  <div class="courses" id="courses"></div>
+</div></section>
+
+<style>
+.cvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px 64px}
+.cvb h3{font-size:15px;font-weight:600;color:var(--pu);margin-bottom:16px}
+.it{padding:0 0 18px 20px;border-left:2px solid var(--lavLine);position:relative}
+.it::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;background:var(--puBg)}
+.it b{display:block;font-weight:500}
+.it span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 12px;background:var(--card);border:1px solid var(--line)}
+</style>
+<section id="cv"><div class="wrap">
+  <h2>Curriculum vitae</h2>
+  <p class="lede">The short version. A full CV with complete dates can be added as a PDF.</p>
+  <div class="cvg">
+    <div class="cvb"><h3>Positions</h3><div id="pos"></div></div>
+    <div class="cvb"><h3>Education</h3><div id="edu"></div></div>
+    <div class="cvb"><h3>Research tools</h3><div class="chips" id="skills"></div></div>
+  </div>
+</div></section>
+
+
+
+<script>
+{
+/* ===== Content: edit these lists to update the site ===== */
+const themes=[
+ ['t-qec','Quantum control','AI for quantum control','Learning agents that manage how information and entropy flow in quantum error correction, tested on IBM Quantum processors.'],
+ ['t-qkd','Cryptography','Learning attacks on quantum cryptography','Adaptive eavesdroppers in BB84 quantum key distribution, and what happens when the defender learns too.'],
+ ['t-med','Foundations of quantum mechanics','Quantization and time operators','Analytical work on the foundations of quantum mechanics, from quantization methods to time operators, the roots of my quantum control research.'],
+ ['t-life','Emergence','Physics of emergent life','An information-theoretic look at life-like patterns that form in continuous cellular automata.']
+];
+const papers=[
+ ['t-qec','Error correction','Reinforcement learning control of information erasure in quantum error correction','Learning agents decide how syndrome information is erased in a small repetition code, treating error correction like refrigeration.','2026 · <a href="https://arxiv.org/abs/2611.38575" rel="noopener">arXiv:2611.38575</a> · under review · <a href="#play">has a game</a>','R. J. C. Bagunu'],
+ ['t-qkd','Cryptography','Adversarial reinforcement learning for adaptive eavesdropping in BB84 quantum key distribution','Reinforcement learning eavesdroppers learn when to intercept qubits while staying under the detection threshold.','2026 · <a href="https://doi.org/10.1007/s11128-026-05390-z" rel="noopener">Quantum Information Processing 25, 369</a> · published · <a href="eavesdropper.html">play the game</a>','R. J. C. Bagunu'],
+ ['t-qkd','Cryptography','No convergence in learned eavesdropping-detection dynamics for BB84 quantum key distribution','An alternating best-response game between a learning attacker and a learning defender shows no stable equilibrium.','2026 · <a href="https://arxiv.org/abs/2611.16372" rel="noopener">arXiv:2611.16372</a> · under review','R. J. C. Bagunu'],
+ ['t-med','Foundations of quantum mechanics','Quantization of the Hamilton equations of motion','Weyl, simplest symmetric and Born-Jordan quantization all give Hamiltonians that obey the quantum Hamilton equations, so no single rule is preferred.','2025 · <a href="https://doi.org/10.1088/1402-4896/adc047" rel="noopener">Physica Scripta 100, 055208</a> · published','R. J. C. Bagunu and E. A. Galapon']
+];
+const games=[
+ ['Beat the eavesdropper','Steal key bits from BB84 without tripping the alarm, then watch a trained agent try.','#FCE6EE',
+  `<svg viewBox="0 0 300 130" aria-hidden="true">${[...Array(8)].map((_,i)=>`<rect x="${34+i*30}" y="48" width="22" height="34" fill="${[0,3,6].includes(i)?'#D9487F':'#6E3FD1'}" class="${[0,3,6].includes(i)?'blink d'+(i/3+1):''}"/>`).join('')}</svg>`,'Play now →','eavesdropper.html'],
+ ['Keep the qubit cold','Erase errors to protect a bit, but every erase costs energy. Can you beat the trained agent?','#E6EEFB',
+  `<svg viewBox="0 0 300 130" aria-hidden="true">${[0,1,2].map(i=>`<circle cx="${95+i*55}" cy="58" r="18" fill="#fff" stroke="#6E3FD1" stroke-width="2.5"/>`).join('')}<path d="M155 30 l6 -10 l2 8 l6 -6" stroke="#D9487F" stroke-width="2.5" fill="none" stroke-linecap="round" class="blink"/><rect x="70" y="98" width="160" height="10" fill="#fff" stroke="#B9A9E3"/><rect x="70" y="98" width="62" height="10" fill="#14918B" class="blink d2"/></svg>`,'Coming soon'],
+ ['Steer the qubit','Fire control pulses and race a trained agent to the target on the Bloch sphere.','#DFF3F1',
+  `<svg viewBox="0 0 300 130" aria-hidden="true"><circle cx="150" cy="65" r="46" fill="#fff" stroke="#8CCFCB" stroke-width="1.5"/><ellipse cx="150" cy="65" rx="46" ry="15" fill="none" stroke="#B5E0DD"/><line x1="150" y1="65" x2="182" y2="38" stroke="#14918B" stroke-width="3"/><circle cx="182" cy="38" r="6" fill="#14918B" class="blink"/></svg>`,'Coming soon'],
+ ['Creature lab','Tune the rules of a cellular automaton and watch life-like patterns form, move and split.','#EFE9FC',
+  `<svg viewBox="0 0 300 130" aria-hidden="true">${[[0,1],[1,1],[2,2],[0,2],[1,3],[2,3],[3,4],[-1,3]].map(([x,y],i)=>`<rect x="${120+x*20}" y="${18+y*20}" width="16" height="16" fill="#7C4DEB" class="${i%3?'':'blink d'+(i%3+1)}"/>`).join('')}</svg>`,'Coming soon']
+];
+const courses=['Quantum Mechanics','Statistical Mechanics','Electromagnetic Theory','Classical Mechanics','Machine Learning for Physicists'];
+const positions=[['Assistant Professor, Physics','University of the Philippines Manila · DPSM']];
+const education=[['PhD in Artificial Intelligence','University of the Philippines Diliman, College of Engineering · in progress'],['MS Physics','University of the Philippines Diliman, National Institute of Physics · 2021'],['BS Applied Physics','University of the Philippines Manila · 2017']];
+const skills=['Python','Reinforcement learning','SARSA, Q-learning, DQN, PPO','Qiskit and IBM Quantum','Neural cellular automata','Information thermodynamics','Operator ordering and quantization'];
+
+/* ===== Rendering ===== */
+const $=id=>document.getElementById(id);
+$('themes').innerHTML=themes.map(t=>`<div class="th"><span class="tag ${t[0]}">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join('');
+$('plist').innerHTML=papers.map(p=>`<article class="pp"><span class="tg ${p[0]}">${p[1]}</span><h3>${p[2]}</h3><span class="au">${p[5]}</span><p>${p[3]}</p><span class="meta">${p[4]}</span></article>`).join('');
+$('games').innerHTML=games.map(g=>{const t=g[5]?'a':'div';return `<${t} class="gm"${g[5]?` href="${g[5]}"`:''}><svg style="background:${g[2]}" viewBox="0 0 300 130" aria-hidden="true">${g[3].replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><div><h3>${g[0]}</h3><p>${g[1]}</p><small>${g[4]}</small></div></${t}>`}).join('');
+$('courses').innerHTML=courses.map(c=>`<div class="cs"><b>${c}</b></div>`).join('');
+const items=a=>a.map(x=>`<div class="it"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+$('pos').innerHTML=items(positions);$('edu').innerHTML=items(education);
+$('skills').innerHTML=skills.map(s=>`<span class="chip">${s}</span>`).join('');
+
+/* ===== Bloch sphere: a simple controller steers the state to a target ===== */
+const cv=$('bloch'),ctx=cv.getContext('2d');
+let W=0,R=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);R=W*.4;draw()};
+const tilt=.35;
+const P=([x,y,z])=>{const yy=y*Math.cos(tilt)-z*Math.sin(tilt),zz=y*Math.sin(tilt)+z*Math.cos(tilt);return[W/2+x*R,W/2-zz*R,yy]};
+const norm=v=>{const n=Math.hypot(...v);return v.map(c=>c/n)};
+const rnd=()=>{const t=Math.acos(1-2*Math.random()),p=Math.random()*6.283;return[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)]};
+let s=[0,0,1],target=rnd(),trail=[],hold=0,tm=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
+const pink=[217,72,127],teal=[20,145,139];
+function step(){
+  tm+=.03;
+  const d=target.map((t,i)=>t-s[i]),dist=Math.hypot(...d);
+  if(dist<.04){hold++;if(hold>70){target=rnd();hold=0;trail=[];$('capText').textContent='New target. Steering again';}return}
+  const wob=[Math.sin(tm*2.1),Math.cos(tm*1.7),Math.sin(tm*1.3)].map(v=>v*.012*Math.min(1,dist*2));
+  s=norm(s.map((v,i)=>v+d[i]*.035+wob[i]));
+  trail.push(s);if(trail.length>220)trail.shift();
+  if(dist<.06)$('capText').textContent='Target reached';
+}
+function draw(){
+  if(!W)return;
+  ctx.clearRect(0,0,W,W);
+  const c=P([0,0,0]);
+  ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.arc(c[0],c[1],R,0,7);ctx.fill();
+  ctx.strokeStyle='#C6B6EC';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.strokeStyle='#DDD2F5';
+  ctx.beginPath();for(let a=0;a<=64;a++){const u=a/64*6.283,p=P([Math.cos(u),Math.sin(u),0]);a?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke();
+  ctx.setLineDash([4,5]);const n=P([0,0,1]),so=P([0,0,-1]);ctx.beginPath();ctx.moveTo(n[0],n[1]);ctx.lineTo(so[0],so[1]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#948DA6';ctx.font='13px "IBM Plex Sans",sans-serif';ctx.fillText('|0⟩',n[0]-10,n[1]-8);ctx.fillText('|1⟩',so[0]-10,so[1]+18);
+  const tp=P(target);ctx.strokeStyle='#D9487F';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(tp[0],tp[1],9,0,7);ctx.stroke();
+  for(let i=1;i<trail.length;i++){const f=i/trail.length,a=P(trail[i-1]),b=P(trail[i]);ctx.strokeStyle=`rgba(${mix(pink,teal,f).join(',')},${.25+.75*f})`;ctx.lineWidth=1+2.5*f;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  const p=P(s);ctx.strokeStyle='#6E3FD1';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+  ctx.fillStyle='#14918B';ctx.beginPath();ctx.arc(p[0],p[1],7,0,7);ctx.fill();
+}
+function loop(){step();draw();if(!still)requestAnimationFrame(loop)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+$('newTarget').addEventListener('click',()=>{target=rnd();hold=0;trail=[];$('capText').textContent='New target. Steering again';if(still){for(let i=0;i<400;i++)step();draw()}});
+if(still){for(let i=0;i<300;i++)step();}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
